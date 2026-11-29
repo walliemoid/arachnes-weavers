@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crochet Translation | Arachne's Weavers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="site-title">
+            ARACHNE'S WEAVERS
+        </a>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('generation') }}">Generation</a>
+            <a href="{{ url_for('translation') }}">Translation</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <h1>Crochet Translation</h1>
+
+        <p>
+            Translate crochet terminology and pattern
+            instructions between languages.
+        </p>
+
+        <section class="translation-section">
+
+            <div class="language-controls">
+
+                <div class="language-selection">
+
+                    <label for="source-language">
+                        Translate From
+                    </label>
+
+                    <select id="source-language"
+                            name="source_language">
+
+                        <option value="us">US Crochet Terms</option>
+                        <option value="uk">UK Crochet Terms</option>
+                    </select>
+
+                </div>
+
+                <div class="language-selection">
+
+                    <label for="target-language">
+                        Translate To
+                    </label>
+
+                    <select id="target-language"
+                            name="target_language">
+
+                        <option value="uk">UK Crochet Terms</option>
+                        <option value="us">US Crochet Terms</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="translation-boxes">
+
+                <div class="translation-panel">
+
+                    <label for="source-text">
+                        Original Pattern
+                    </label>
+
+                    <textarea
+                        id="source-text"
+                        name="source_text"
+                        placeholder="Enter your crochet pattern here..."
+                    ></textarea>
+
+                </div>
+
+                <div class="translation-panel">
+
+                    <label for="translated-text">
+                        Translated Pattern
+                    </label>
+
+                    <textarea
+                        id="translated-text"
+                        name="translated_text"
+                        placeholder="Your translated pattern will appear here..."
+                        readonly
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+            <button id="translate-button" type="button">
+                Translate Pattern
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created by Wallie M!</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/translation.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arachne's Weavers</title>
+
+    <!--Heading font- dancing script-->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+    <div class="header-brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="Arachne's Weavers logo"
+             class="logo-image">
+
+        <h1>ARACHNE'S WEAVERS</h1>
+    </div>
+
+    <p class="tagline">
+        Making Crochet a Little Easier!
+    </p>
+
+</header>
+
+    <main class="homepage">
+
+        <section class="welcome">
+            <h2>Welcome to Arachne's Weavers!</h2>
+        </section>
+
+        <section class="service-links">
+
+            <a href="{{ url_for('generation') }}"
+               class="service-card">
+
+                <h2>Generation</h2>
+
+                <p>
+                    Generate basic circle and sphere patterns here!
+                </p>
+            </a>
+
+            <a href="{{ url_for('translation') }}"
+               class="service-card">
+
+                <h2>Translation</h2>
+
+                <p>
+                    Translate crochet patterns between different languages here!
+                </p>
+            </a>
+
+            <div class="service-card coming-soon">
+                
+                <h2>Video Translation</h2>
+
+                    <p>
+                        Extract written crochet patterns from YouTube tutorials here!
+                    </p>
+
+            <span class="coming-soon-label">Coming Soon :)</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p> Created by Wallie M!</p>
+    </footer>
+
+</body>
+</html>

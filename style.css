@@ -1,0 +1,451 @@
+
+/* =========================================
+   ARACHNE'S WEAVERS
+   Main stylesheet
+   ========================================= */
+
+/* ---------- Global styles ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Backgrounds */
+    --background: #FAF7F0;     
+    --surface: #FFFCF8;       
+
+    --primary: #A3B18A;          
+    --primary-hover: #87966F;    
+
+    /* Text */
+    --text: #542536;             
+    --secondary-text: #856575;    
+
+    /* Borders & accents */
+    --border: #E8D8D8;         
+    --soft-purple: #F8E8EC;       
+
+    --sage-light: #E7EBDD;
+    --sage-dark: #687957;
+    --pink-light: #F9E3E7;
+    --pink-medium: #EBC5CE;
+    --cream: #FAF7F0;
+    --burgundy: #542536;
+
+    --radius: 16px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 8%;
+    text-align: center;
+}
+
+.header-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-header h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--burgundy);
+}
+
+/* ---------- Logo ---------- */
+
+.logo-image {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+}
+
+.tagline {
+    color: var(--secondary-text);
+    font-size: 1.1rem;
+    margin-top: 8px;
+}
+
+/* ---------- Navigation ---------- */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 20px;
+}
+
+nav a {
+    color: var(--secondary-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* ---------- Homepage ---------- */
+
+.homepage {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.welcome h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--secondary-text);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.service-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-decoration: none;
+    color: var(--text);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(60, 64, 67, 0.12);
+}
+
+.service-card h2 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--secondary-text);
+    margin-bottom: 24px;
+}
+
+.card-link {
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: auto;
+}
+
+/* ---------- General page layout ---------- */
+
+.page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.page-container > h1 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.page-container > p {
+    color: var(--secondary-text);
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* ---------- Generation form ---------- */
+
+.generator-section {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+}
+
+#generation-form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    width: 100%;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+    background-color: var(--primary);
+    color: var(--burgundy);
+    border: none;
+    border-radius: 24px;
+    padding: 14px 26px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    color: #FFFCF8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#generation-form button {
+    margin-top: 12px;
+}
+
+/* ---------- Pattern output ---------- */
+
+.output-section {
+    margin-top: 35px;
+}
+
+.output-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+#pattern-output {
+    background-color: #f1f3f4;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 150px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: "Courier New", monospace;
+}
+
+/* ---------- GitHub project section ---------- */
+
+.project-link {
+    max-width: 750px;
+    margin: 35px auto 0;
+    padding: 24px;
+    text-align: center;
+}
+
+.project-link h2 {
+    margin-bottom: 12px;
+}
+
+.project-link p {
+    color: var(--secondary-text);
+    margin-bottom: 16px;
+}
+
+.project-link a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   TRANSLATION PAGE
+   Google Translate-inspired UI
+   ========================================= */
+
+/* ---------- Translation workspace ---------- */
+
+.translation-section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ---------- Language selectors ---------- */
+
+.language-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.language-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.language-selection select {
+    cursor: pointer;
+    background-color: var(--surface);
+}
+
+/* ---------- Two translation panels ---------- */
+
+.translation-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.translation-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.translation-panel textarea {
+    min-height: 300px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+#translated-text {
+    background-color: #f8f9fa;
+}
+
+/* ---------- Translation button ---------- */
+
+#translate-button {
+    display: block;
+    margin: 24px auto 0;
+    min-width: 200px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    margin-top: 40px;
+}
+
+/* =========================================
+   Responsive layout
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        padding: 22px 16px;
+    }
+
+    .site-header h1 {
+        letter-spacing: 1.5px;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    .homepage,
+    .page-container {
+        padding: 32px 16px;
+    }
+
+    .service-links {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 24px;
+    }
+
+    .generator-section,
+    .translation-section {
+        padding: 20px;
+    }
+
+    .language-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .translation-boxes {
+        grid-template-columns: 1fr;
+    }
+
+    .translation-panel textarea {
+        min-height: 220px;
+    }
+
+    .page-container > h1 {
+        font-size: 1.8rem;
+    }
+}
